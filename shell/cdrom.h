@@ -31,3 +31,9 @@ void checkCD(unsigned fps);
 int isCDError();
 int isCDSuccess();
 int isCDAudio();
+// Mipsync: the drive's current step, for the boot log. Index into the
+// CD_* steps in cdrom.c; cdStepName() gives a short description, or 0 for
+// steps not worth a line of their own.
+int cdStep();
+const char *cdStepName(int step);
+unsigned cdRetries();

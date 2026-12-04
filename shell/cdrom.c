@@ -103,6 +103,23 @@ void initCD() {
 int isCDError() { return s_state == CD_ERROR || s_retries >= 10; }
 int isCDSuccess() { return s_state == CD_SUCCESS_DATA || s_state == CD_SUCCESS_AUDIO; };
 int isCDAudio() { return s_state == CD_SUCCESS_AUDIO; };
+int cdStep() { return s_state; }
+unsigned cdRetries() { return s_retries; }
+const char *cdStepName(int step) {
+    switch (step) {
+        case CD_ERROR: return "READ ERROR";
+        case CD_RESET: return "RESET DRIVE";
+        case CD_INIT: return "INITIALIZE";
+        case CD_GETTN: return "READ TOC";
+        case CD_GETID: return "IDENTIFY DISC";
+        case CD_SETMODE: return "SET READ MODE";
+        case CD_SETLOC_TO_PVD: return "READ VOLUME DESCRIPTOR";
+        case CD_SETLOC_TO_ROOT: return "READ ROOT DIRECTORY";
+        case CD_SUCCESS_DATA: return "DATA DISC OK";
+        case CD_SUCCESS_AUDIO: return "AUDIO DISC, NOT BOOTABLE";
+        default: return 0;
+    }
+}
 
 static void startDmaOneSector() {
     SBUS_DEV5_CTRL = 0x20943;
